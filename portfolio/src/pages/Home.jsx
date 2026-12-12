@@ -1,11 +1,51 @@
 import React, { useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import styles from "../styles/Home.module.css";
 import michael from "../imgs/michael.png";
+import mouseHand from "../imgs/mouse_hand.avif";
 import { TbCheck, TbCopy, TbMail } from "react-icons/tb";
 import { useLang } from "../i18n";
 
 const EMAIL = "cdlsmichael.16@gmail.com";
+
+// "La creación" versión web: la mano del cursor y la mano humana se acercan
+// hasta casi tocarse. Es la misma imagen en dos capas recortadas por la mitad;
+// la propia luminosidad de la imagen sirve de máscara: el fondo negro queda
+// transparente (se ve la cuadrícula) y lo blanco se mantiene.
+const SPLIT = 41; // % donde termina el cursor y empieza la mano
+
+const Creation = () => {
+  const reduce = useReducedMotion();
+  const drift = (dir) =>
+    reduce
+      ? {}
+      : {
+          animate: { x: [`${dir * 3}%`, "0%", `${dir * 3}%`] },
+          transition: { duration: 4.5, ease: "easeInOut", repeat: Infinity, delay: 1.2 },
+        };
+  const layer = "absolute inset-0 w-full h-full select-none pointer-events-none";
+  const lumaMask = {
+    WebkitMaskImage: `url(${mouseHand})`,
+    maskImage: `url(${mouseHand})`,
+    maskMode: "luminance",
+    WebkitMaskSize: "100% 100%",
+    maskSize: "100% 100%",
+  };
+  return (
+    <motion.div
+      aria-hidden="true"
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: 0.6, duration: 0.8 }}
+      className="relative w-[min(88vw,620px)] aspect-[675/275] opacity-90 [mask-image:linear-gradient(to_right,black_75%,transparent)]"
+    >
+      <motion.img src={mouseHand} alt="" draggable={false} className={layer}
+        style={{ ...lumaMask, clipPath: `inset(0 ${100 - SPLIT}% 0 0)` }} {...drift(-1)} />
+      <motion.img src={mouseHand} alt="" draggable={false} className={layer}
+        style={{ ...lumaMask, clipPath: `inset(0 0 0 ${SPLIT}%)` }} {...drift(1)} />
+    </motion.div>
+  );
+};
 
 const Home = () => {
   const { r, t } = useLang();
@@ -41,7 +81,7 @@ const Home = () => {
         y: "110vh",
       }}
       transition={{ duration: 0.4 }}
-      className="relative z-10 flex items-center"
+      className="relative z-10 flex flex-col items-center justify-center gap-10 sm:gap-14 pb-24"
     >
       <div className="text-center md:text-start flex flex-col md:flex-row items-center gap-12">
         <div>
@@ -93,6 +133,7 @@ const Home = () => {
           <span aria-hidden="true" className="h-px w-16 bg-gradient-to-l from-transparent to-ink-600" />
         </div>
       </div>
+      <Creation />
     </motion.div>
   );
 };

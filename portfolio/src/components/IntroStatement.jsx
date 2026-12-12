@@ -1,16 +1,17 @@
 import React from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import cobra from "../imgs/cobra_icon.png";
 import lit from "../imgs/lit-element.png";
 import react from "../imgs/react.png";
-import expo from "../imgs/expo.jpg";
 import claudeCode from "../imgs/claudecode_dog.jpg";
 import { useLang } from "../i18n";
 
 // Frase en segmentos: texto normal, texto destacado ("strong") o insignia con logo ("badge").
 const badges = {
+  // underline: subraya el nombre; suffix: puntuación pegada fuera del subrayado
+  cobra: { badge: cobra, label: "Cobra Perú", suffix: ",", underline: true, tile: "bg-white p-[3px] object-contain" },
   lit: { badge: lit, label: "Lit", tile: "bg-white p-[3px] object-contain" },
   react: { badge: react, label: "React", tile: "bg-ink-700 p-1 object-contain" },
-  expo: { badge: expo, label: "Expo", tile: "object-cover" },
   claude: { badge: claudeCode, label: "Claude Code.", tile: "object-cover object-top" },
 };
 
@@ -18,25 +19,25 @@ const statements = {
   es: [
     "Soy Michael,",
     { strong: "Full-Stack Developer" },
-    "en Lima. Hoy construyo SIGO, un ERP logístico multipaís en Cobra Perú, con",
+    "en Lima. Hoy construyo SIGO, un ERP logístico multipaís en",
+    badges.cobra,
+    "con",
     badges.lit,
     "y",
     badges.react,
-    ". Fuera del trabajo creo apps de escritorio con Electron y móviles con",
-    badges.expo,
-    ", y las saco adelante junto a",
+    ". Fuera del trabajo creo apps de escritorio y móviles, y las saco adelante junto a",
     badges.claude,
   ],
   en: [
     "I'm Michael, a",
     { strong: "Full-Stack Developer" },
-    "based in Lima. Today I build SIGO, a multi-country logistics ERP at Cobra Perú, with",
+    "based in Lima. Today I build SIGO, a multi-country logistics ERP at",
+    badges.cobra,
+    "with",
     badges.lit,
     "and",
     badges.react,
-    ". Outside of work I build desktop apps with Electron and mobile apps with",
-    badges.expo,
-    ", and I ship them alongside",
+    ". Outside of work I build desktop and mobile apps, and I ship them alongside",
     badges.claude,
   ],
 };
@@ -105,7 +106,16 @@ const IntroStatement = () => {
             className={`inline-block self-center w-[0.95em] h-[0.95em] rounded-[4px] ${seg.tile}`}
           />
           <motion.span variants={word} className="inline-block text-ink-50">
-            {seg.label}
+            <span
+              className={
+                seg.underline
+                  ? "underline decoration-accent-400 decoration-[0.07em] underline-offset-[0.18em]"
+                  : undefined
+              }
+            >
+              {seg.label}
+            </span>
+            {seg.suffix}
           </motion.span>
         </span>
       );

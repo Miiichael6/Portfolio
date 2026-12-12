@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
 import javascript from "../imgs/javascript.png";
 import ts from "../imgs/ts.png";
@@ -19,7 +19,7 @@ import firebase from "../imgs/firebase.png";
 import git from "../imgs/git.png";
 import docker from "../imgs/docker.png";
 import claudeCode from "../imgs/claudecode_dog.jpg";
-import reactNative from "../imgs/reactnative.svg";
+import expo from "../imgs/expo.jpg";
 import inversify from "../imgs/inversify.png";
 import mysql from "../imgs/mysql.svg";
 import typeorm from "../imgs/typeorm.svg";
@@ -28,6 +28,7 @@ import tauri from "../imgs/tauri.svg";
 import rust from "../imgs/rust.svg";
 import python from "../imgs/python.svg";
 import { useLang } from "../i18n";
+import WorkBackdrop from "../components/WorkBackdrop";
 
 const groups = [
   {
@@ -39,7 +40,7 @@ const groups = [
       { name: "React", img: react },
       { name: "TypeScript", img: ts },
       { name: "JavaScript", img: javascript },
-      { name: "React Native", img: reactNative },
+      { name: "React Native", img: expo, cover: true },
       { name: "Tailwind", img: tailwind },
       { name: "Redux Toolkit", img: redux },
       { name: "Lit Element", img: lit },
@@ -87,7 +88,7 @@ const groups = [
 const JITTER = [2, -3, 1, -1, 3, -2, 0];
 const MAX_TILES = 7;
 
-const Tile = ({ name, img, cover, i, total }) => {
+const Tile = ({ name, img, cover, i, total, active, onHover }) => {
   const mid = (total - 1) / 2;
   const off = i - mid;
   const rot = off * 5 + JITTER[i % JITTER.length];
@@ -95,8 +96,10 @@ const Tile = ({ name, img, cover, i, total }) => {
   return (
     <div
       title={name}
+      onMouseEnter={() => onHover(name)}
+      onMouseLeave={() => onHover(null)}
       style={{ "--r": `${rot}deg`, "--y": `${y}px` }}
-      className="tech-tile relative z-10 -mx-1.5 w-12 h-12 sm:w-14 sm:h-14 shrink-0 overflow-hidden rounded-xl bg-ink-50 shadow-lg shadow-black/60 ring-1 ring-black/20"
+      className={`tech-tile ${active ? "is-active" : ""} relative z-10 -mx-1.5 w-12 h-12 sm:w-14 sm:h-14 shrink-0 overflow-hidden rounded-xl bg-ink-50 shadow-lg shadow-black/60 ring-1 ring-black/20`}
     >
       <img
         src={img}
@@ -110,13 +113,15 @@ const Tile = ({ name, img, cover, i, total }) => {
 const TechCard = ({ eyebrow, title, tags, items }) => {
   const { rx } = useLang();
   const tiles = items.slice(0, MAX_TILES);
+  // Logo o etiqueta bajo el cursor: se resaltan ambos a la vez
+  const [hovered, setHovered] = useState(null);
   return (
-    <article className="tech-card grid gap-6 sm:grid-cols-[1fr_1.35fr] rounded-2xl border border-ink-800 bg-ink-900/40 p-5 sm:p-7">
+    <article className="tech-card grid gap-5 sm:grid-cols-[1fr_1.35fr] lg:grid-cols-1 lg:content-between h-full rounded-2xl border border-ink-800 bg-ink-900/40 p-5">
       <div>
         <p className="font-mono text-xs uppercase tracking-widest text-ink-500 mb-2">
           {rx(eyebrow)}
         </p>
-        <h2 className="text-2xl sm:text-3xl text-ink-50 leading-tight">{rx(title)}</h2>
+        <h2 className="text-2xl text-ink-50 leading-tight">{rx(title)}</h2>
       </div>
 
       {/* Carpeta: parte trasera, logos asomando y panel frontal de vidrio */}
@@ -126,7 +131,14 @@ const TechCard = ({ eyebrow, title, tags, items }) => {
 
         <div className="absolute inset-x-0 top-0 flex justify-center">
           {tiles.map((item, i) => (
-            <Tile key={item.name} {...item} i={i} total={tiles.length} />
+            <Tile
+              key={item.name}
+              {...item}
+              i={i}
+              total={tiles.length}
+              active={hovered === item.name}
+              onHover={setHovered}
+            />
           ))}
         </div>
 
@@ -142,7 +154,13 @@ const TechCard = ({ eyebrow, title, tags, items }) => {
             {items.map(({ name }) => (
               <li
                 key={name}
-                className="rounded-full border border-ink-700 bg-ink-900/60 px-3 py-1 font-mono text-xs text-ink-200"
+                onMouseEnter={() => setHovered(name)}
+                onMouseLeave={() => setHovered(null)}
+                className={`rounded-full border px-3 py-1 font-mono text-xs transition duration-200 ${
+                  hovered === name
+                    ? "border-accent-400 bg-accent-400/15 text-accent-300 shadow-[0_0_14px] shadow-accent-400/40"
+                    : "border-ink-700 bg-ink-900/60 text-ink-200"
+                }`}
               >
                 {name}
               </li>
@@ -164,13 +182,14 @@ const More = () => {
       transition={{ type: "spring", duration: 0.4 }}
       className="relative h-screen w-full overflow-y-auto"
     >
-      <div className="mx-auto max-w-5xl px-6 sm:px-10 pt-20 pb-24 sm:pb-44 flex flex-col gap-5">
-        <div className="mb-4 max-w-3xl">
+      <WorkBackdrop />
+      <div className="relative mx-auto max-w-6xl min-h-full px-6 sm:px-10 pt-16 pb-24 sm:pb-28 flex flex-col justify-center gap-4">
+        <div className="mb-2 max-w-3xl">
           <motion.h1
             initial={{ x: -100 }}
             animate={{ x: 0 }}
             transition={{ duration: 0.4, delay: 0.4 }}
-            className="text-4xl sm:text-5xl mb-3 text-ink-50"
+            className="text-4xl sm:text-5xl mb-2 text-ink-50"
           >
             {r("Mis Tecnologías", "My Tech Stack")}
           </motion.h1>
@@ -178,7 +197,7 @@ const More = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.4, delay: 0.6 }}
-            className="text-ink-300 sm:text-lg"
+            className="text-ink-300"
           >
             {r(
               "Desarrollo de punta a punta: interfaces web y móviles, APIs y bases de datos, y apps de escritorio. Especializado en JavaScript y TypeScript, con enfoque en arquitectura limpia y código mantenible.",
@@ -187,6 +206,7 @@ const More = () => {
           </motion.p>
         </div>
 
+        <div className="grid gap-4 lg:grid-cols-3">
         {groups.map((group, i) => (
           <motion.div
             key={group.id}
@@ -197,6 +217,7 @@ const More = () => {
             <TechCard {...group} />
           </motion.div>
         ))}
+        </div>
       </div>
     </motion.div>
   );
