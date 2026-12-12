@@ -48,7 +48,7 @@ const Creation = () => {
 };
 
 const Home = () => {
-  const { r, t } = useLang();
+  const { t } = useLang();
   const [copied, setCopied] = useState(false);
 
   // Igual que en Contacto: abre Gmail con un correo nuevo dirigido a mí
@@ -85,12 +85,9 @@ const Home = () => {
     >
       <div className="text-center md:text-start flex flex-col md:flex-row items-center gap-12">
         <div>
-          <h1 className="text-4xl md:text-5xl font-semibold lg:text-6xl">
-            {r("¡Hola!", "Hi!")}
+          <h1 className="text-5xl md:text-6xl font-semibold lg:text-7xl">
+            Michael Canales
           </h1>
-          <p className="text-5xl md:text-6xl font-semibold lg:text-7xl">
-            {r("Soy Michael", "I'm Michael")}
-          </p>
           <div className={styles.container}>
             <div
               className={`sm:text-6xl lg:text-7xl text-5xl ${styles.typed_out}`}
