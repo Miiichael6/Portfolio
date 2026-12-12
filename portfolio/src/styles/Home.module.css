@@ -3,7 +3,7 @@
 }
 .typed_out{
   overflow: hidden;
-  border-right: .15em solid orange;
+  border-right: .15em solid #d9825b;
   white-space: nowrap;
   animation: 
     typing 1s forwards;

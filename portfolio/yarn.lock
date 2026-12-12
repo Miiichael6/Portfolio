@@ -231,6 +231,21 @@
   resolved "https://registry.npmjs.org/@esbuild/win32-x64/-/win32-x64-0.16.12.tgz"
   integrity sha512-iPYKN78t3op2+erv2frW568j1q0RpqX6JOLZ7oPPaAV1VaF7dDstOrNw37PVOYoTWE11pV4A1XUitpdEFNIsPg==
 
+"@fontsource-variable/dm-sans@^5.3.1":
+  version "5.3.1"
+  resolved "https://registry.npmjs.org/@fontsource-variable/dm-sans/-/dm-sans-5.3.1.tgz"
+  integrity sha512-0BcrkzE8zG/6tShi1iXIZ2HXRflTtgtKICxRGOOls/+oxrOhDRbDGdmHvRIe4DY6XcDVP6fukIQJGBSmNEygeg==
+
+"@fontsource-variable/eb-garamond@^5.3.1":
+  version "5.3.1"
+  resolved "https://registry.npmjs.org/@fontsource-variable/eb-garamond/-/eb-garamond-5.3.1.tgz"
+  integrity sha512-OY6UVQUBqX74jfIQaqS2uIYBEd7Qu1nubjHhh8nuZsXrYDNZYwd3yrXCue2t/0P79RgEDZkPGHLYjOmeaU2BRA==
+
+"@fontsource-variable/figtree@^5.3.1":
+  version "5.3.1"
+  resolved "https://registry.npmjs.org/@fontsource-variable/figtree/-/figtree-5.3.1.tgz"
+  integrity sha512-TIXA8zIYPrUg5Vk3dNvKxRcQdUxx8rXs4UWPg6/YCb1C5WhxQjsVc9KUMRAtyjiD1+Q7MZi13/34AbGTJWkiLw==
+
 "@jridgewell/gen-mapping@^0.1.0":
   version "0.1.1"
   resolved "https://registry.npmjs.org/@jridgewell/gen-mapping/-/gen-mapping-0.1.1.tgz"

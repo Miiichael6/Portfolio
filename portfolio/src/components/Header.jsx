@@ -21,7 +21,7 @@ const Header = () => {
 
   return (
     <header
-      className={`h-screen w-20 sm:flex flex-col justify-between items-center pb-20 pt-10 px-2 fixed border-r-2 cursor-pointer z-50 hidden bg-black ${
+      className={`h-screen w-20 sm:flex flex-col justify-between items-center pb-20 pt-10 px-2 fixed border-r-2 cursor-pointer z-50 hidden bg-ink-950 ${
         animateHeader && styles.hoverHeader
       }`}
       // style={{ backgroundColor: "#0F0F0F" }}
@@ -35,21 +35,20 @@ const Header = () => {
           src={michael}
           alt="logo"
           className="rounded-full w-16 h-16 object-cover object-center"
-          whileHover={{ scale: 4, x: 70, y: 50 }}
         />
       </div>
-      <nav className="text-white bg-neutral-900 p-2 rounded-full">
+      <nav className="text-ink-50 bg-ink-900 p-2 rounded-full">
         <ul>
           <motion.li
             initial={{}}
             transition={{ type: "spring", duration: 0.3 }}
             className="my-7 p-1"
-            whileHover={{ scale: 1.2, rotate: 20 }}
+            whileHover={{ scale: 1.1 }}
           >
             <Link to="/">
               <AiFillHome
-                className={`text-3xl hover:text-pink-400 ${
-                  pathname === "/" ? "text-white" : "text-zinc-500 opacity-50"
+                className={`text-3xl hover:text-accent-400 ${
+                  pathname === "/" ? "text-ink-50" : "text-ink-500 opacity-50"
                 }`}
               />
             </Link>
@@ -57,14 +56,14 @@ const Header = () => {
           <motion.li
             transition={{ type: "spring", duration: 0.3 }}
             className="my-7 p-1"
-            whileHover={{ scale: 1.2, rotate: 20 }}
+            whileHover={{ scale: 1.1 }}
           >
             <Link to="/more">
               <BsPlusCircleFill
                 className={`text-3xl hover:text-orange-400 ${
                   pathname === "/more"
-                    ? `text-white`
-                    : "text-zinc-500 opacity-50"
+                    ? `text-ink-50`
+                    : "text-ink-500 opacity-50"
                 }`}
               />
             </Link>
@@ -72,14 +71,14 @@ const Header = () => {
           <motion.li
             transition={{ type: "spring", duration: 0.3 }}
             className="my-7 p-1"
-            whileHover={{ scale: 1.2, rotate: 20 }}
+            whileHover={{ scale: 1.1 }}
           >
             <Link to="/profile">
               <BsPersonFill
                 className={`text-3xl hover:text-green-800 ${
                   pathname === "/profile"
-                    ? "text-white"
-                    : "text-zinc-500 opacity-50"
+                    ? "text-ink-50"
+                    : "text-ink-500 opacity-50"
                 }`}
               />
             </Link>
@@ -87,14 +86,14 @@ const Header = () => {
           <motion.li
             transition={{ type: "spring", duration: 0.3 }}
             className="my-7 p-1"
-            whileHover={{ scale: 1.2, rotate: 20 }}
+            whileHover={{ scale: 1.1 }}
           >
             <Link to="/contact">
               <MdConnectWithoutContact
                 className={`text-3xl hover:text-emerald-300 ${
                   pathname === "/contact"
-                    ? `text-white`
-                    : "text-zinc-500 opacity-50"
+                    ? `text-ink-50`
+                    : "text-ink-500 opacity-50"
                 }`}
               />
             </Link>
@@ -109,7 +108,7 @@ const Header = () => {
           <p className="text-sm text-center font-bold">CV</p>
         </span> */}
 
-        <span className="text-3xl hover:text-pink-500 transition-colors">
+        <span className="text-3xl hover:text-accent-500 transition-colors">
           <a href="https://github.com/Miiichael6" target="_blank">
             <VscGithubInverted />
           </a>

@@ -28,7 +28,7 @@ const RelaxSound = () => {
   };
 
   return (
-    <div className="bg-black p-4 rounded-lg fixed -right-3 top-10 cursor-pointer border-white border z-50 hidden sm:block translate-x-24 hover:-translate-x-3 transition-transform duration-500">
+    <div className="bg-ink-950 p-4 rounded-lg fixed -right-3 top-10 cursor-pointer border-ink-700 border z-50 hidden sm:block translate-x-24 hover:-translate-x-3 transition-transform duration-500">
       <div className={styles.triangulo}></div>
       <div className="flex justify-center">
         {isPlay ? (
@@ -40,10 +40,10 @@ const RelaxSound = () => {
              mb-1`}
           />
         ) : (
-          <span className="text-black p-3">-</span>
+          <span className="text-ink-950 p-3">-</span>
         )}
       </div>
-      <div className="flex justify-center gap-3 items-end text-white">
+      <div className="flex justify-center gap-3 items-end text-ink-50">
         <audio src={Dawn} ref={musicRef}></audio>
         <button onClick={reproducir}>
           <span className="text-4xl">

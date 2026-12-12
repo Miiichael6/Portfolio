@@ -100,14 +100,14 @@ const Contact = () => {
         y: "110vh",
       }}
       transition={{ duration: 0.4 }}
-      className={`relative min-h-screen w-full overflow-auto mt-8 sm:mt-0 p-5 ${styles.scrollbar}`}
+      className={`relative min-h-screen w-full overflow-auto mt-8 sm:mt-0 p-5 sm:pb-28 ${styles.scrollbar}`}
     >
       <div className="flex justify-center min-h-screen items-center">
         <div className="p-3 sm:p-9 w-full sm:w-2/3 md:w-3/6 lg:w-4/12">
-          <h1 className="my-6 text-3xl sm:text-5xl font-bold text-center">
-            ¿Quieres contactarme?
-            <span className="block hover:scale-150 transition-transform">
-              ¡Genial! 🥳
+          <h1 className="my-6 text-4xl sm:text-5xl text-center leading-tight">
+            <span className="block whitespace-nowrap">¿Tienes una idea?</span>
+            <span className="block">
+              <em>Hablemos.</em>
             </span>
           </h1>
           <form onSubmit={(e) => handleSubmit(e)}>
@@ -120,7 +120,7 @@ const Contact = () => {
                   type="email"
                   value={form.email}
                   onChange={handleChange}
-                  className={`w-full px-2 py-0 outline-none bg-transparent border-b-rose-50 border-b-2 pb-0.5 ${styles.input_form} hover:scale-110 transition-transform sm:focus:scale-110`}
+                  className={`w-full px-2 py-0 outline-none bg-transparent border-b-accent-300 border-b-2 pb-0.5 ${styles.input_form}`}
                   autoComplete="off"
                 />
               </div>
@@ -133,17 +133,17 @@ const Contact = () => {
                   rows="8"
                   value={form.mensaje}
                   maxLength={250}
-                  className={`p-2 outline-none rounded-sm w-full border bg-transparent resize-none hover:scale-110 transition-transform focus:scale-110 overflow-y-auto ${styles.scrollbar}`}
+                  className={`p-2 outline-none rounded-sm w-full border bg-transparent resize-none overflow-y-auto ${styles.scrollbar}`}
                 ></textarea>
               </div>
               <div className="flex justify-end">
-                <p className="text-sm text-gray-400">{limitText} caracteres</p>
+                <p className="text-sm text-ink-400">{limitText} caracteres</p>
               </div>
               <div className="flex justify-center">
                 <input
                   type="submit"
                   value="enviar"
-                  className="py-1 px-2 border rounded-md hover:bg-white transition-all hover:text-black hover:font-bold hover:cursor-pointer"
+                  className="py-1 px-2 border rounded-md hover:bg-ink-50 transition-all hover:text-ink-950 hover:font-bold hover:cursor-pointer"
                 />
               </div>
               <div className={`${errors.msg ? "block mt-3" : "hidden"}`}>
@@ -160,7 +160,7 @@ const Contact = () => {
           <div className="mt-5 text-center">
             <p>
               tu mensaje será enviado a: <br />
-              <span className="underline text-teal-800 text-xl">
+              <span className="underline text-ink-300 text-xl">
                 cdlsmichael.16@gmail.com
               </span>
             </p>
