@@ -9,36 +9,81 @@
     @apply font-display;
     font-weight: 500;
   }
-  /* Palabra destacada en títulos: <em> en cursiva terracota */
+  /* Palabra destacada en títulos: <em> en cursiva azul */
   h1 em, h2 em {
     font-style: italic;
-    color: #d9825b;
+    color: rgb(var(--accent-400));
   }
 }
 @tailwind components;
 @tailwind utilities;
 
-/* Cursor flecha: contorno claro sobre relleno oscuro; en elementos clicables, relleno claro */
+/* Cursor flecha de respaldo (táctil / sin JS): relleno oscuro; en clicables, contorno azul */
 *, *::before, *::after {
-  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 24 24'><path d='M4.04 4.69a.5.5 0 0 1 .65-.65l16 6.5a.5.5 0 0 1-.06.95l-6.13 1.58a2 2 0 0 0-1.43 1.43l-1.58 6.13a.5.5 0 0 1-.95.06z' fill='%23191917' stroke='%23ede7d6' stroke-width='1.6' stroke-linejoin='round'/></svg>") 4 4, default !important;
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 24 24'><path d='M4.04 4.69a.5.5 0 0 1 .65-.65l16 6.5a.5.5 0 0 1-.06.95l-6.13 1.58a2 2 0 0 0-1.43 1.43l-1.58 6.13a.5.5 0 0 1-.95.06z' fill='%23000000' stroke='%23ffffff' stroke-width='1.5' stroke-linejoin='round'/></svg>") 4 4, default !important;
 }
 a, a *, button, button *, [role="button"], [role="button"] *, label, select, summary, .cursor-pointer, .cursor-pointer * {
-  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 24 24'><path d='M4.04 4.69a.5.5 0 0 1 .65-.65l16 6.5a.5.5 0 0 1-.06.95l-6.13 1.58a2 2 0 0 0-1.43 1.43l-1.58 6.13a.5.5 0 0 1-.95.06z' fill='%23ede7d6' stroke='%23191917' stroke-width='1.6' stroke-linejoin='round'/></svg>") 4 4, pointer !important;
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 24 24'><path d='M4.04 4.69a.5.5 0 0 1 .65-.65l16 6.5a.5.5 0 0 1-.06.95l-6.13 1.58a2 2 0 0 0-1.43 1.43l-1.58 6.13a.5.5 0 0 1-.95.06z' fill='%23000000' stroke='%234da8ff' stroke-width='1.6' stroke-linejoin='round'/></svg>") 4 4, pointer !important;
 }
 input:not([type="button"]):not([type="submit"]):not([type="checkbox"]):not([type="radio"]), textarea, [contenteditable="true"] {
   cursor: text !important;
 }
 
+/* Cursor personalizado (customCursor.js): se oculta el nativo y se dibuja uno animado */
+html.has-custom-cursor,
+html.has-custom-cursor *:not(input):not(textarea):not([contenteditable="true"]) {
+  cursor: none !important;
+}
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  will-change: transform;
+}
+.custom-cursor svg {
+  display: block;
+  transform-origin: 4px 4px;
+  filter: drop-shadow(0 0 3px rgb(255 255 255 / 0.45)) drop-shadow(0 2px 3px rgb(0 0 0 / 0.6));
+  transition: filter 0.15s;
+}
+.custom-cursor path {
+  transition: stroke 0.15s, fill 0.15s;
+}
+.custom-cursor.is-hover path {
+  stroke: rgb(var(--accent-400));
+}
+.custom-cursor.is-hover svg {
+  filter: drop-shadow(0 0 5px rgb(var(--accent-400) / 0.85)) drop-shadow(0 2px 3px rgb(0 0 0 / 0.6));
+}
+.custom-cursor.is-hidden {
+  opacity: 0;
+}
+.cursor-spark {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9998;
+  pointer-events: none;
+  border-radius: 9999px;
+}
+
 body {
-  background-color: #191917;
-  color: #ede7d6;
+  background-color: #07090f;
+  color: #eef3fb;
   overflow-x: hidden;
   scroll-behavior: smooth;
   overflow-y: hidden;
 }
 
+/* Acento por defecto (azul); theme.js lo reemplaza con la paleta elegida */
 :root {
-  --form-bg-color: #222120;
+  --accent-300: 142 203 255;
+  --accent-400: 77 168 255;
+  --accent-500: 43 140 255;
+  --accent-600: 26 111 224;
+  --form-bg-color: #10151f;
 }
 
 .bg-form {
@@ -77,9 +122,13 @@ body {
 }
 
 /* Luz redonda que sigue al mouse (Home) */
-.spotlight {
+/* Posición del cursor (App.jsx la actualiza); la heredan spotlight y home-grid */
+.pointer-vars {
   --x: 50vw;
   --y: 50vh;
+}
+
+.spotlight {
   position: absolute;
   inset: 0;
   overflow: hidden;
@@ -97,8 +146,8 @@ body {
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(217, 130, 91, 0.12) 0%,
-    rgba(217, 130, 91, 0.04) 45%,
+    rgb(var(--accent-400) / 0.14) 0%,
+    rgb(var(--accent-400) / 0.05) 45%,
     transparent 70%
   );
   filter: blur(20px);
@@ -108,4 +157,37 @@ body {
 
 @media (hover: none) {
   .spotlight { display: none; }
+  .home-grid::after { display: none; }
+}
+
+/* Cuadrícula del inicio: líneas tenues que se desvanecen hacia los bordes,
+   y una capa en el color de acento visible solo alrededor del cursor */
+.home-grid {
+  --cell: 56px;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+.home-grid::before,
+.home-grid::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-size: var(--cell) var(--cell);
+  background-position: center center;
+}
+.home-grid::before {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.055) 1px, transparent 1px);
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 35%, transparent 100%);
+}
+.home-grid::after {
+  background-image:
+    linear-gradient(to right, rgb(var(--accent-400) / 0.5) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--accent-400) / 0.5) 1px, transparent 1px);
+  -webkit-mask-image: radial-gradient(180px circle at var(--x) var(--y), #000, transparent 100%);
+  mask-image: radial-gradient(180px circle at var(--x) var(--y), #000, transparent 100%);
 }

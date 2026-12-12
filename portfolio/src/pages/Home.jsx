@@ -1,10 +1,31 @@
-import React from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
 import styles from "../styles/Home.module.css";
 import michael from "../imgs/michael.png";
-import { IoMdMail } from "react-icons/io";
+import { TbCheck, TbCopy, TbMail } from "react-icons/tb";
+import { useLang } from "../i18n";
+
+const EMAIL = "cdlsmichael.16@gmail.com";
 
 const Home = () => {
+  const { r, t } = useLang();
+  const [copied, setCopied] = useState(false);
+
+  // Igual que en Contacto: abre Gmail con un correo nuevo dirigido a mí
+  const gmailUrl =
+    "https://mail.google.com/mail/?view=cm&fs=1" +
+    `&to=${encodeURIComponent(EMAIL)}` +
+    `&su=${encodeURIComponent(t("Hola Michael, tengo una propuesta", "Hi Michael, I have a proposal"))}`;
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      /* portapapeles no disponible */
+    }
+  };
   return (
     <motion.div
       initial={{
@@ -20,15 +41,15 @@ const Home = () => {
         y: "110vh",
       }}
       transition={{ duration: 0.4 }}
-      className="flex items-center"
+      className="relative z-10 flex items-center"
     >
       <div className="text-center md:text-start flex flex-col md:flex-row items-center gap-12">
         <div>
           <h1 className="text-4xl md:text-5xl font-semibold lg:text-6xl">
-            Hola!
+            {r("¡Hola!", "Hi!")}
           </h1>
           <p className="text-5xl md:text-6xl font-semibold lg:text-7xl">
-            Soy Michael
+            {r("Soy Michael", "I'm Michael")}
           </p>
           <div className={styles.container}>
             <div
@@ -42,16 +63,34 @@ const Home = () => {
           <img
             src={michael}
             alt="michael"
-            className="w-40 h-40 sm:w-64 sm:h-64 rounded-full object-cover"
+            className="w-44 sm:w-60 aspect-[3/4] object-cover object-[50%_30%] grayscale contrast-110 brightness-95 border border-ink-700"
           />
           
         </div>
-        <div className="hidden absolute top-6 left-1/3 sm:flex items-center gap-6 cursor-pointer">
-          <div className="flex gap-2">
-            <IoMdMail className="text-2xl text-ink-500" />
-            <p className="text-ink-300">cdlsmichael.16@gmail.com</p>
-          </div>
-          <p className="mb-3">_________________________</p>
+        <div className="hidden absolute top-6 left-1/2 -translate-x-1/2 sm:flex items-center gap-4">
+          <span aria-hidden="true" className="h-px w-16 bg-gradient-to-r from-transparent to-ink-600" />
+          <a
+            href={gmailUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="group inline-flex items-center gap-2 text-sm text-ink-300 hover:text-ink-50 transition-colors"
+          >
+            <TbMail className="text-lg text-ink-500 group-hover:text-accent-400 transition-colors" strokeWidth={1.5} />
+            <span className="relative">
+              {EMAIL}
+              <span className="absolute left-0 -bottom-0.5 h-px w-full origin-left scale-x-0 bg-accent-400 transition-transform duration-300 group-hover:scale-x-100" />
+            </span>
+          </a>
+          <button
+            type="button"
+            onClick={copy}
+            aria-label={t("Copiar correo", "Copy email")}
+            className="inline-flex items-center gap-1.5 px-2 py-1 border border-ink-800 text-xs font-mono uppercase tracking-widest text-ink-400 hover:text-ink-50 hover:border-ink-600 transition-colors"
+          >
+            {copied ? <TbCheck className="text-accent-400" /> : <TbCopy />}
+            {copied ? t("Copiado", "Copied") : t("Copiar", "Copy")}
+          </button>
+          <span aria-hidden="true" className="h-px w-16 bg-gradient-to-l from-transparent to-ink-600" />
         </div>
       </div>
     </motion.div>

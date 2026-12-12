@@ -11,14 +11,19 @@ module.exports = {
         display: ['"EB Garamond Variable"', "Georgia", '"Times New Roman"', "serif"],
       },
       colors: {
-        // Neutro cálido: crema (50) → negro cálido (950)
+        // Neutro frío: blanco azulado (50) → negro profundo azulado (950)
         ink: {
-          50: "#ede7d6", 100: "#e2dbc8", 200: "#cfc8b5", 300: "#b3ad9c",
-          400: "#938e80", 500: "#747065", 600: "#57544c", 700: "#3e3c37",
-          800: "#2c2b28", 900: "#222120", 950: "#191917",
+          50: "#eef3fb", 100: "#dde6f3", 200: "#c3cfe0", 300: "#9aa8bd",
+          400: "#74839b", 500: "#56637a", 600: "#3a4559", 700: "#262f40",
+          800: "#181f2c", 900: "#10151f", 950: "#07090f",
         },
-        // Acento terracota
-        accent: { 300: "#e9a888", 400: "#d9825b", 500: "#c86d45", 600: "#a95634" },
+        // Acento elegible por el usuario (src/javascript/theme.js → variables CSS)
+        accent: {
+          300: "rgb(var(--accent-300) / <alpha-value>)",
+          400: "rgb(var(--accent-400) / <alpha-value>)",
+          500: "rgb(var(--accent-500) / <alpha-value>)",
+          600: "rgb(var(--accent-600) / <alpha-value>)",
+        },
       },
     },
   },

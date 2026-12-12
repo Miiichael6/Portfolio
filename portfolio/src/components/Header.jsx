@@ -7,7 +7,7 @@ import { motion } from "framer-motion";
 import styles from "../styles/TextShadow.module.css";
 import { VscGithubInverted } from "react-icons/vsc";
 import michael from "../imgs/michael.png";
-import CV from "../download/Michael-CV.pdf";
+import CV from "../download/CV.pdf";
 
 const Header = () => {
   const { pathname } = useLocation();
@@ -60,7 +60,7 @@ const Header = () => {
           >
             <Link to="/more">
               <BsPlusCircleFill
-                className={`text-3xl hover:text-orange-400 ${
+                className={`text-3xl hover:text-accent-400 ${
                   pathname === "/more"
                     ? `text-ink-50`
                     : "text-ink-500 opacity-50"

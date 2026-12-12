@@ -1,37 +1,62 @@
 import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import lit from "../imgs/lit-element.png";
 import react from "../imgs/react.png";
 import expo from "../imgs/expo.jpg";
 import claudeCode from "../imgs/claudecode_dog.jpg";
+import { useLang } from "../i18n";
 
 // Frase en segmentos: texto normal, texto destacado ("strong") o insignia con logo ("badge").
-const statement = [
-  "Soy Michael,",
-  { strong: "Full-Stack Developer" },
-  "en Lima. Hoy construyo SIGO, un ERP logístico multipaís en Cobra Perú, con",
-  { badge: lit, label: "Lit", tile: "bg-white p-[3px] object-contain" },
-  "y",
-  { badge: react, label: "React", tile: "bg-ink-700 p-1 object-contain" },
-  ". Fuera del trabajo creo apps de escritorio con Electron y móviles con",
-  { badge: expo, label: "Expo", tile: "object-cover" },
-  ", y las saco adelante junto a",
-  { badge: claudeCode, label: "Claude Code.", tile: "object-cover object-top" },
-];
+const badges = {
+  lit: { badge: lit, label: "Lit", tile: "bg-white p-[3px] object-contain" },
+  react: { badge: react, label: "React", tile: "bg-ink-700 p-1 object-contain" },
+  expo: { badge: expo, label: "Expo", tile: "object-cover" },
+  claude: { badge: claudeCode, label: "Claude Code.", tile: "object-cover object-top" },
+};
+
+const statements = {
+  es: [
+    "Soy Michael,",
+    { strong: "Full-Stack Developer" },
+    "en Lima. Hoy construyo SIGO, un ERP logístico multipaís en Cobra Perú, con",
+    badges.lit,
+    "y",
+    badges.react,
+    ". Fuera del trabajo creo apps de escritorio con Electron y móviles con",
+    badges.expo,
+    ", y las saco adelante junto a",
+    badges.claude,
+  ],
+  en: [
+    "I'm Michael, a",
+    { strong: "Full-Stack Developer" },
+    "based in Lima. Today I build SIGO, a multi-country logistics ERP at Cobra Perú, with",
+    badges.lit,
+    "and",
+    badges.react,
+    ". Outside of work I build desktop apps with Electron and mobile apps with",
+    badges.expo,
+    ", and I ship them alongside",
+    badges.claude,
+  ],
+};
 
 const container = {
   hidden: {},
   show: { transition: { staggerChildren: 0.035, delayChildren: 0.25 } },
+  exit: { transition: { staggerChildren: 0.006 } },
 };
 
 const word = {
-  hidden: { opacity: 0, y: "0.4em", filter: "blur(6px)" },
+  hidden: { opacity: 0, y: "-0.5em", filter: "blur(6px)" },
   show: {
     opacity: 1,
     y: 0,
     filter: "blur(0px)",
     transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
   },
+  // Al cambiar de idioma cada palabra baja y se va, como un reloj mecánico
+  exit: { opacity: 0, y: "0.6em", filter: "blur(4px)", transition: { duration: 0.18, ease: "easeIn" } },
 };
 
 const pop = {
@@ -42,10 +67,13 @@ const pop = {
     rotate: 0,
     transition: { type: "spring", stiffness: 420, damping: 18 },
   },
+  exit: { opacity: 0, y: "0.6em", scale: 0.8, transition: { duration: 0.18, ease: "easeIn" } },
 };
 
 const IntroStatement = () => {
   const reduce = useReducedMotion();
+  const { lang } = useLang();
+  const statement = statements[lang];
 
   // Cada palabra es un span animado; la puntuación inicial se pega a la palabra anterior.
   const items = [];
@@ -85,14 +113,18 @@ const IntroStatement = () => {
   });
 
   return (
+    <AnimatePresence mode="wait">
     <motion.p
+      key={lang}
       initial={reduce ? false : "hidden"}
       animate="show"
+      exit={reduce ? undefined : "exit"}
       variants={container}
       className="flex flex-wrap gap-x-[0.25em] gap-y-1 text-3xl sm:text-4xl md:text-5xl font-semibold leading-[1.25] tracking-tight text-ink-300"
     >
       {items}
     </motion.p>
+    </AnimatePresence>
   );
 };
 

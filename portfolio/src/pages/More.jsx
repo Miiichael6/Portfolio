@@ -27,11 +27,13 @@ import electron from "../imgs/electron.svg";
 import tauri from "../imgs/tauri.svg";
 import rust from "../imgs/rust.svg";
 import python from "../imgs/python.svg";
+import { useLang } from "../i18n";
 
 const groups = [
   {
-    eyebrow: "Frontend",
-    title: "Interfaces web y móviles",
+    id: "frontend",
+    eyebrow: { es: "Frontend", en: "Frontend" },
+    title: { es: "Interfaces web y móviles", en: "Web and mobile interfaces" },
     tags: "UI · Web · Mobile",
     items: [
       { name: "React", img: react },
@@ -48,8 +50,9 @@ const groups = [
     ],
   },
   {
-    eyebrow: "Backend y datos",
-    title: "APIs, servicios y bases de datos",
+    id: "backend",
+    eyebrow: { es: "Backend y datos", en: "Backend and data" },
+    title: { es: "APIs, servicios y bases de datos", en: "APIs, services and databases" },
     tags: "API · DB · ORM",
     items: [
       { name: "Node.js", img: node },
@@ -64,8 +67,9 @@ const groups = [
     ],
   },
   {
-    eyebrow: "Escritorio y herramientas",
-    title: "Apps de escritorio, infraestructura e IA",
+    id: "desktop",
+    eyebrow: { es: "Escritorio y herramientas", en: "Desktop and tools" },
+    title: { es: "Apps de escritorio, infraestructura e IA", en: "Desktop apps, infrastructure and AI" },
     tags: "Desktop · DevOps · AI",
     items: [
       { name: "Electron", img: electron },
@@ -104,15 +108,15 @@ const Tile = ({ name, img, cover, i, total }) => {
 };
 
 const TechCard = ({ eyebrow, title, tags, items }) => {
+  const { rx } = useLang();
   const tiles = items.slice(0, MAX_TILES);
   return (
     <article className="tech-card grid gap-6 sm:grid-cols-[1fr_1.35fr] rounded-2xl border border-ink-800 bg-ink-900/40 p-5 sm:p-7">
       <div>
         <p className="font-mono text-xs uppercase tracking-widest text-ink-500 mb-2">
-          {eyebrow}
+          {rx(eyebrow)}
         </p>
-        <h2 className="text-2xl sm:text-3xl text-ink-50 leading-tight">{title}</h2>
-        <p className="mt-3 text-sm text-ink-400">{items.length} tecnologías</p>
+        <h2 className="text-2xl sm:text-3xl text-ink-50 leading-tight">{rx(title)}</h2>
       </div>
 
       {/* Carpeta: parte trasera, logos asomando y panel frontal de vidrio */}
@@ -151,6 +155,7 @@ const TechCard = ({ eyebrow, title, tags, items }) => {
 };
 
 const More = () => {
+  const { r } = useLang();
   return (
     <motion.div
       initial={{ opacity: 0, y: "-100vh" }}
@@ -159,7 +164,7 @@ const More = () => {
       transition={{ type: "spring", duration: 0.4 }}
       className="relative h-screen w-full overflow-y-auto"
     >
-      <div className="mx-auto max-w-5xl px-6 sm:px-10 pt-20 pb-32 flex flex-col gap-5">
+      <div className="mx-auto max-w-5xl px-6 sm:px-10 pt-20 pb-24 sm:pb-44 flex flex-col gap-5">
         <div className="mb-4 max-w-3xl">
           <motion.h1
             initial={{ x: -100 }}
@@ -167,7 +172,7 @@ const More = () => {
             transition={{ duration: 0.4, delay: 0.4 }}
             className="text-4xl sm:text-5xl mb-3 text-ink-50"
           >
-            Mis Tecnologías
+            {r("Mis Tecnologías", "My Tech Stack")}
           </motion.h1>
           <motion.p
             initial={{ opacity: 0 }}
@@ -175,15 +180,16 @@ const More = () => {
             transition={{ duration: 0.4, delay: 0.6 }}
             className="text-ink-300 sm:text-lg"
           >
-            Desarrollo de punta a punta: interfaces web y móviles, APIs y bases
-            de datos, y apps de escritorio. Especializado en JavaScript y
-            TypeScript, con enfoque en arquitectura limpia y código mantenible.
+            {r(
+              "Desarrollo de punta a punta: interfaces web y móviles, APIs y bases de datos, y apps de escritorio. Especializado en JavaScript y TypeScript, con enfoque en arquitectura limpia y código mantenible.",
+              "End-to-end development: web and mobile interfaces, APIs and databases, and desktop apps. Specialized in JavaScript and TypeScript, with a focus on clean architecture and maintainable code."
+            )}
           </motion.p>
         </div>
 
         {groups.map((group, i) => (
           <motion.div
-            key={group.eyebrow}
+            key={group.id}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: 0.7 + i * 0.12 }}

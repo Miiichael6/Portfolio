@@ -1,25 +1,28 @@
 import React, { useState } from "react";
 import { AiFillGithub, AiOutlineDownload } from "react-icons/ai";
 import FadeGallery from "./FadeGallery";
+import { useLang } from "../i18n";
+import Roll from "./Roll";
 
 const ProyectCard = ({ photo, title, description, gitRepo, release, version, isIcon, gallery }) => {
   const [hovered, setHovered] = useState(false);
+  const { t, r } = useLang();
 
   return (
     <article
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="flex flex-col overflow-hidden rounded-xl bg-ink-900 border border-ink-800 hover:border-ink-600 transition-colors"
+      className="flex flex-col overflow-hidden rounded-none bg-ink-900 border border-ink-800 hover:border-ink-600 transition-colors"
     >
       {gallery?.length ? (
-        <FadeGallery images={gallery} alt={`Capturas de ${title}`} active={hovered} />
+        <FadeGallery images={gallery} alt={t(`Capturas de ${title}`, `${title} screenshots`)} active={hovered} />
       ) : (
         // Sin capturas todavía: el ícono de la app sobre un fondo suave
         <div className="aspect-video flex items-center justify-center bg-gradient-to-b from-ink-800 to-ink-900">
           <img
             src={photo}
             alt=""
-            className={`w-20 h-20 rounded-2xl ${isIcon ? "object-contain" : "object-cover"}`}
+            className={`w-20 h-20 rounded-none ${isIcon ? "object-contain" : "object-cover"}`}
           />
         </div>
       )}
@@ -30,7 +33,7 @@ const ProyectCard = ({ photo, title, description, gitRepo, release, version, isI
             <img
               src={photo}
               alt=""
-              className={`w-8 h-8 shrink-0 rounded-lg ${isIcon ? "object-contain" : "object-cover"}`}
+              className={`w-8 h-8 shrink-0 rounded-none ${isIcon ? "object-contain" : "object-cover"}`}
             />
           )}
           <h2 className="text-2xl text-ink-50">{title}</h2>
@@ -38,7 +41,7 @@ const ProyectCard = ({ photo, title, description, gitRepo, release, version, isI
             <span className="text-xs text-ink-500 tabular-nums">{version}</span>
           )}
         </div>
-        <p className="text-sm text-ink-400 clamp-2">{description}</p>
+        <p className="text-sm text-ink-400 clamp-2"><Roll text={description} /></p>
         <div className="flex gap-4 pt-2 mt-auto">
           {gitRepo ? (
             <a
@@ -47,10 +50,10 @@ const ProyectCard = ({ photo, title, description, gitRepo, release, version, isI
               target="_blank"
             >
               <AiFillGithub className="inline text-base mr-1" />
-              repositorio
+              {r("repositorio", "repository")}
             </a>
           ) : (
-            <span className="text-sm text-ink-500">repositorio privado</span>
+            <span className="text-sm text-ink-500">{r("repositorio privado", "private repository")}</span>
           )}
           {release && (
             <a
@@ -59,7 +62,7 @@ const ProyectCard = ({ photo, title, description, gitRepo, release, version, isI
               target="_blank"
             >
               <AiOutlineDownload className="inline text-base mr-1" />
-              descargar
+              {r("descargar", "download")}
             </a>
           )}
         </div>
