@@ -28,18 +28,19 @@ import tauri from "../imgs/tauri.svg";
 import rust from "../imgs/rust.svg";
 import python from "../imgs/python.svg";
 
-const rows = [
+const groups = [
   {
-    label: "Frontend",
-    reverse: false,
+    eyebrow: "Frontend",
+    title: "Interfaces web y móviles",
+    tags: "UI · Web · Mobile",
     items: [
       { name: "React", img: react },
       { name: "TypeScript", img: ts },
       { name: "JavaScript", img: javascript },
-      { name: "Redux Toolkit", img: redux },
-      { name: "Lit Element", img: lit },
       { name: "React Native", img: reactNative },
       { name: "Tailwind", img: tailwind },
+      { name: "Redux Toolkit", img: redux },
+      { name: "Lit Element", img: lit },
       { name: "Framer Motion", img: fm },
       { name: "HTML", img: html },
       { name: "CSS", img: css },
@@ -47,67 +48,107 @@ const rows = [
     ],
   },
   {
-    label: "Backend y datos",
-    reverse: true,
+    eyebrow: "Backend y datos",
+    title: "APIs, servicios y bases de datos",
+    tags: "API · DB · ORM",
     items: [
       { name: "Node.js", img: node },
-      { name: "Express", img: express },
-      { name: "InversifyJS", img: inversify },
-      { name: "MongoDB", img: mongo },
       { name: "PostgreSQL", img: postgres },
+      { name: "MongoDB", img: mongo },
+      { name: "Express", img: express },
       { name: "MySQL", img: mysql },
-      { name: "Sequelize", img: sequelize },
       { name: "TypeORM", img: typeorm },
       { name: "Firebase", img: firebase },
+      { name: "InversifyJS", img: inversify },
+      { name: "Sequelize", img: sequelize },
     ],
   },
   {
-    label: "Escritorio y herramientas",
-    reverse: false,
+    eyebrow: "Escritorio y herramientas",
+    title: "Apps de escritorio, infraestructura e IA",
+    tags: "Desktop · DevOps · AI",
     items: [
       { name: "Electron", img: electron },
       { name: "Tauri", img: tauri },
       { name: "Rust", img: rust },
-      { name: "Python", img: python },
       { name: "Docker", img: docker },
+      { name: "Python", img: python },
       { name: "Git", img: git },
-      { name: "Claude Code", img: claudeCode },
+      { name: "Claude Code", img: claudeCode, cover: true },
     ],
   },
 ];
 
-const Chip = ({ name, img }) => (
-  <div className="flex shrink-0 items-center gap-3 rounded-full bg-ink-900 border border-ink-800 py-2 pl-2 pr-5">
-    {img ? (
+// Pequeñas variaciones fijas para que el abanico se vea "tirado a mano"
+const JITTER = [2, -3, 1, -1, 3, -2, 0];
+const MAX_TILES = 7;
+
+const Tile = ({ name, img, cover, i, total }) => {
+  const mid = (total - 1) / 2;
+  const off = i - mid;
+  const rot = off * 5 + JITTER[i % JITTER.length];
+  const y = Math.abs(off) * 4 + (i % 2 ? 4 : 0);
+  return (
+    <div
+      title={name}
+      style={{ "--r": `${rot}deg`, "--y": `${y}px` }}
+      className="tech-tile relative z-10 -mx-1.5 w-12 h-12 sm:w-14 sm:h-14 shrink-0 overflow-hidden rounded-xl bg-ink-50 shadow-lg shadow-black/60 ring-1 ring-black/20"
+    >
       <img
         src={img}
-        alt=""
-        className="w-9 h-9 sm:w-11 sm:h-11 p-1 rounded-full bg-white object-contain"
+        alt={name}
+        className={`w-full h-full ${cover ? "object-cover" : "object-contain p-2"}`}
       />
-    ) : (
-      <span className="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-ink-700 flex items-center justify-center font-bold text-ink-200">
-        {name[0]}
-      </span>
-    )}
-    <span className="text-sm sm:text-base whitespace-nowrap">{name}</span>
-  </div>
-);
-
-const Ribbon = ({ label, items, reverse }) => (
-  <div>
-    <p className="text-xs uppercase tracking-widest text-ink-500 mb-2 px-6">
-      {label}
-    </p>
-    <div className="marquee">
-      {/* La lista se repite dos veces para que el bucle no tenga salto */}
-      <div className={`marquee-track ${reverse ? "marquee-reverse" : ""}`}>
-        {[...items, ...items].map((item, i) => (
-          <Chip key={i} {...item} />
-        ))}
-      </div>
     </div>
-  </div>
-);
+  );
+};
+
+const TechCard = ({ eyebrow, title, tags, items }) => {
+  const tiles = items.slice(0, MAX_TILES);
+  return (
+    <article className="tech-card grid gap-6 sm:grid-cols-[1fr_1.35fr] rounded-2xl border border-ink-800 bg-ink-900/40 p-5 sm:p-7">
+      <div>
+        <p className="font-mono text-xs uppercase tracking-widest text-ink-500 mb-2">
+          {eyebrow}
+        </p>
+        <h2 className="text-2xl sm:text-3xl text-ink-50 leading-tight">{title}</h2>
+        <p className="mt-3 text-sm text-ink-400">{items.length} tecnologías</p>
+      </div>
+
+      {/* Carpeta: parte trasera, logos asomando y panel frontal de vidrio */}
+      <div className="relative pt-14 sm:pt-16">
+        <div className="absolute left-0 top-4 h-8 w-2/5 rounded-t-xl border border-b-0 border-ink-700/70 bg-ink-900" />
+        <div className="absolute inset-x-0 top-8 bottom-0 rounded-xl rounded-tl-none border border-ink-700/70 bg-ink-900" />
+
+        <div className="absolute inset-x-0 top-0 flex justify-center">
+          {tiles.map((item, i) => (
+            <Tile key={item.name} {...item} i={i} total={tiles.length} />
+          ))}
+        </div>
+
+        <div className="relative z-20 overflow-hidden rounded-xl border border-ink-700/70 bg-ink-800/60 p-4 backdrop-blur-md shadow-[0_-10px_30px_rgba(0,0,0,0.45)]">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-10 left-1/2 h-16 w-2/3 -translate-x-1/2 rounded-full bg-accent-400/20 blur-2xl"
+          />
+          <p className="relative font-mono text-xs uppercase tracking-widest text-ink-400 mb-3">
+            {tags}
+          </p>
+          <ul className="relative flex flex-wrap gap-2">
+            {items.map(({ name }) => (
+              <li
+                key={name}
+                className="rounded-full border border-ink-700 bg-ink-900/60 px-3 py-1 font-mono text-xs text-ink-200"
+              >
+                {name}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </article>
+  );
+};
 
 const More = () => {
   return (
@@ -116,39 +157,41 @@ const More = () => {
       animate={{ opacity: 1, y: "0vh" }}
       exit={{ opacity: 0, y: "110vh" }}
       transition={{ type: "spring", duration: 0.4 }}
-      className="relative h-screen w-full flex flex-col justify-center gap-8 overflow-hidden"
+      className="relative h-screen w-full overflow-y-auto"
     >
-      <div className="px-6 sm:px-16 max-w-3xl">
-        <motion.h1
-          initial={{ x: -100 }}
-          animate={{ x: 0 }}
-          transition={{ duration: 0.4, delay: 0.4 }}
-          className="text-4xl sm:text-5xl mb-3 text-ink-50"
-        >
-          Mis Tecnologías
-        </motion.h1>
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.4, delay: 0.6 }}
-          className="text-ink-300 sm:text-lg"
-        >
-          Desarrollo de punta a punta: interfaces web y móviles, APIs y bases de
-          datos, y apps de escritorio. Especializado en JavaScript y TypeScript,
-          con enfoque en arquitectura limpia y código mantenible.
-        </motion.p>
-      </div>
+      <div className="mx-auto max-w-5xl px-6 sm:px-10 pt-20 pb-32 flex flex-col gap-5">
+        <div className="mb-4 max-w-3xl">
+          <motion.h1
+            initial={{ x: -100 }}
+            animate={{ x: 0 }}
+            transition={{ duration: 0.4, delay: 0.4 }}
+            className="text-4xl sm:text-5xl mb-3 text-ink-50"
+          >
+            Mis Tecnologías
+          </motion.h1>
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.4, delay: 0.6 }}
+            className="text-ink-300 sm:text-lg"
+          >
+            Desarrollo de punta a punta: interfaces web y móviles, APIs y bases
+            de datos, y apps de escritorio. Especializado en JavaScript y
+            TypeScript, con enfoque en arquitectura limpia y código mantenible.
+          </motion.p>
+        </div>
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.6, delay: 0.8 }}
-        className="flex flex-col gap-6"
-      >
-        {rows.map((row) => (
-          <Ribbon key={row.label} {...row} />
+        {groups.map((group, i) => (
+          <motion.div
+            key={group.eyebrow}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, delay: 0.7 + i * 0.12 }}
+          >
+            <TechCard {...group} />
+          </motion.div>
         ))}
-      </motion.div>
+      </div>
     </motion.div>
   );
 };

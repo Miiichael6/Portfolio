@@ -18,6 +18,17 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Cursor flecha: contorno claro sobre relleno oscuro; en elementos clicables, relleno claro */
+*, *::before, *::after {
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 24 24'><path d='M4.04 4.69a.5.5 0 0 1 .65-.65l16 6.5a.5.5 0 0 1-.06.95l-6.13 1.58a2 2 0 0 0-1.43 1.43l-1.58 6.13a.5.5 0 0 1-.95.06z' fill='%23191917' stroke='%23ede7d6' stroke-width='1.6' stroke-linejoin='round'/></svg>") 4 4, default !important;
+}
+a, a *, button, button *, [role="button"], [role="button"] *, label, select, summary, .cursor-pointer, .cursor-pointer * {
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 24 24'><path d='M4.04 4.69a.5.5 0 0 1 .65-.65l16 6.5a.5.5 0 0 1-.06.95l-6.13 1.58a2 2 0 0 0-1.43 1.43l-1.58 6.13a.5.5 0 0 1-.95.06z' fill='%23ede7d6' stroke='%23191917' stroke-width='1.6' stroke-linejoin='round'/></svg>") 4 4, pointer !important;
+}
+input:not([type="button"]):not([type="submit"]):not([type="checkbox"]):not([type="radio"]), textarea, [contenteditable="true"] {
+  cursor: text !important;
+}
+
 body {
   background-color: #191917;
   color: #ede7d6;
@@ -33,40 +44,27 @@ body {
 .bg-form {
   background-color: var(--form-bg-color);
 }
-/* Cintas de tecnologías (página /more) */
-.marquee {
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+/* Tarjetas de tecnologías (página /more): logos en abanico saliendo de una carpeta */
+.tech-tile {
+  transform: translateY(var(--y)) rotate(var(--r));
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.marquee-track {
-  display: flex;
-  width: max-content;
-  gap: 1rem;
-  padding-right: 1rem; /* igual al gap: así las dos mitades miden lo mismo */
-  animation: marquee-scroll 40s linear infinite;
+.tech-card:hover .tech-tile {
+  transform: translateY(calc(var(--y) - 12px)) rotate(calc(var(--r) * 1.6));
 }
 
-.marquee-reverse {
-  animation-direction: reverse;
-}
-
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
-}
-
-@keyframes marquee-scroll {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+.tech-card .tech-tile:hover {
+  transform: translateY(calc(var(--y) - 22px)) rotate(0deg) scale(1.08);
+  z-index: 30;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track {
-    animation: none;
-    flex-wrap: wrap;
-    width: auto;
-    padding: 0 1.5rem;
+  .tech-tile,
+  .tech-card:hover .tech-tile,
+  .tech-card .tech-tile:hover {
+    transition: none;
+    transform: translateY(var(--y)) rotate(var(--r));
   }
 }
 

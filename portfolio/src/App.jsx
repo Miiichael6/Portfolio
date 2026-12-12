@@ -8,6 +8,7 @@ import Contact from "./pages/Contact";
 import Home from "./pages/Home";
 import Profile from "./pages/Profile";
 import XHeader from "./components/XHeader";
+import AsciiDog from "./components/AsciiDog";
 
 function App() {
   const location = useLocation();
@@ -36,6 +37,7 @@ function App() {
       <XHeader />
       <TabNav />
       <RelaxSound />
+      {location.pathname === "/" && <AsciiDog className="text-ink-50/70" />}
       <div className="h-screen bg-ink-950 flex justify-center relative">
         <div
           ref={spotlightRef}
